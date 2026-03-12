@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Röstfrihet BASIC 2.3 – Coach muntlig framställning</title>
+  <meta name="description" content="En körklar, responsiv HTML-sida som presenterar custom GPT:n Röstfrihet BASIC 2.3 – coach för trygg muntlig framställning och röstträning.">
+  <style>
+    :root{--bg:#0b1020;--fg:#edf2ff;--muted:#a8b3cf;--card:#121a31;--card-2:#172140;--line:#26345f;--accent:#7dd3fc;--accent-2:#c084fc;--shadow:0 18px 50px rgba(0,0,0,.28);--radius:22px}
+    :root[data-theme="light"]{--bg:#f4f7fb;--fg:#10203a;--muted:#53627f;--card:#fff;--card-2:#edf3ff;--line:#d7e0f2;--accent:#0f6fff;--accent-2:#7c3aed;--shadow:0 14px 36px rgba(16,32,58,.10)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at top left, rgba(125,211,252,.14), transparent 34%),radial-gradient(circle at top right, rgba(192,132,252,.14), transparent 24%),var(--bg);color:var(--fg)}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
+    .container{max-width:1180px;margin:auto;padding:20px}.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;z-index:1000;background:var(--card);padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 18px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#08111f;box-shadow:var(--shadow);flex:none}.brand h1{font-size:1rem;margin:0;line-height:1.2}.brand p{margin:2px 0 0;color:var(--muted);font-size:.92rem}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+    .btn,.ghost{display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;border:1px solid var(--line);padding:.85rem 1.05rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .18s ease,background .18s ease,border-color .18s ease}.btn{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#07111d;border:none}.ghost{background:rgba(255,255,255,.02);color:var(--fg)}.btn:hover,.ghost:hover{transform:translateY(-1px);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch;margin-top:8px}.card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)), var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.hero-copy{padding:30px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:.45rem .75rem;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--muted);font-size:.9rem;margin-bottom:14px}.hero h2{font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:0 0 14px;letter-spacing:-.03em}.hero p.lead{color:var(--muted);font-size:1.08rem;margin:0 0 22px;max-width:62ch}.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}.hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.mini{background:var(--card-2);border:1px solid var(--line);border-radius:18px;padding:14px}.mini strong{display:block;margin-bottom:4px}.hero-side{padding:22px;display:flex;flex-direction:column;gap:14px}.hero-side .stat{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:16px;background:var(--card-2);border:1px solid var(--line);border-radius:18px}.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(125,211,252,.14);color:var(--accent);flex:none}
+    section{margin-top:20px}.section-head{margin-bottom:14px}.section-head h3{font-size:clamp(1.35rem,2vw,2rem);margin:0 0 8px;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);max-width:72ch}.grid-3,.grid-4{display:grid;gap:14px}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{padding:18px}.feature h4{margin:10px 0 8px;font-size:1.04rem}.feature p{margin:0;color:var(--muted)}.list{margin:0;padding-left:1.2rem}.list li{margin:.45rem 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:22px}.codecard{padding:20px}
+    pre{margin:0;overflow:auto;white-space:pre;font:14px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dbeafe;background:#09101f;border:1px solid #233254;border-radius:18px;padding:16px}.steps{counter-reset:step;display:grid;gap:12px;margin-top:14px}.step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card)}.step::before{counter-increment:step;content:counter(step);width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#07111d}
+    details{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:12px 16px}details+details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}.readme{padding:22px}.readme code,.pub-box code{background:var(--card-2);padding:.14rem .35rem;border-radius:8px;border:1px solid var(--line)}footer.site{padding:30px 0 80px;color:var(--muted)}.footer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    .left-link{position:fixed;left:12px;bottom:12px;z-index:60;background:rgba(10,16,31,.82);backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--fg);padding:.75rem .9rem;border-radius:999px;box-shadow:var(--shadow)}.popup{display:none;position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:70;padding:18px}.popup:target{display:block}.pub-box{max-width:760px;margin:6vh auto 0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}.pub-box h3{margin:.2rem 0 .8rem}.pub-box ul{padding-left:1.2rem}.pub-box li{margin:.55rem 0}.close{float:right}
+    @media (max-width:980px){.hero,.split,.footer-grid,.grid-4{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:720px){.topbar{flex-direction:column;align-items:flex-start}.actions{justify-content:flex-start}.hero-copy,.hero-side,.panel,.feature,.readme,.codecard{padding:18px}.grid-3,.hero-grid{grid-template-columns:1fr}.left-link{left:10px;right:10px;bottom:10px;justify-content:center}.btn,.ghost{width:100%;justify-content:center}.hero-cta{display:grid;grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Hoppa till innehåll</a>
+  <div class="container">
+    <header class="topbar" aria-label="Toppmeny">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7v3.17A3 3 0 0 0 3 15v2a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H6V9a6 6 0 1 1 12 0v4h-1a1 1 0 0 0-1 1v6h-2.5a1 1 0 1 0 0 2H16a2 2 0 0 0 2-2v-1h.5A3.5 3.5 0 0 0 22 15.5v-1A3.5 3.5 0 0 0 19 11.07V9a7 7 0 0 0-7-7Z"/></svg></div>
+        <div><h1>Röstfrihet BASIC 2.3</h1><p>Coach för muntlig framställning, röstträning och trygg spelbaserad övning</p></div>
+      </div>
+      <div class="actions"><a class="ghost" href="#preview">Se spelupplägg</a><a class="ghost" href="#faq">FAQ</a><button class="ghost" type="button" onclick="HDG_ToggleTheme()" aria-label="Växla mellan mörkt och ljust tema">Växla tema</button></div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <article class="card hero-copy">
+          <div class="eyebrow"><span aria-hidden="true">•</span><span>Kort, trygg och direkt spelbar röstträning</span></div>
+          <h2 id="hero-title">En custom GPT som gör muntlig träning lätt att börja med.</h2>
+          <p class="lead">Röstfrihet BASIC 2.3 omvandlar text, länk eller fil till mycket korta övningar på 3–5 minuter. Fokus ligger på trygghet, talarmode och en varm upplevelse utan prestationspress.</p>
+          <div class="hero-cta"><a class="btn" href="https://chatgpt.com/g/g-69b279fe85b0819182e1defd9af75ce0-rostfrihet-basic-2-3-coach-muntlig-framstallning" target="_blank" rel="noopener">Kör Röstfrihet BASIC 2.3</a><a class="ghost" href="#upplagg">Utforska upplägget</a><a class="ghost" href="#publicera">Publicera sidan</a></div>
+          <div class="hero-grid" aria-label="Snabböversikt">
+            <div class="mini"><strong>Input in</strong><span>Fil, länk eller text i chatten.</span></div>
+            <div class="mini"><strong>Output ut</strong><span>Färdigt spelupplägg med kort, bokstäver och tre spelvarianter.</span></div>
+            <div class="mini"><strong>Övningstid</strong><span>3–5 minuter per runda.</span></div>
+            <div class="mini"><strong>Känsla</strong><span>Välkomnande, varm, snygg, lekfull och trygg för nybörjare.</span></div>
+          </div>
+        </article>
+        <aside class="card hero-side" aria-label="Nyckelvärden">
+          <div class="stat"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a4 4 0 0 1 4 4v6a4 4 0 1 1-8 0V6a4 4 0 0 1 4-4Zm-7 10a1 1 0 0 1 1 1 6 6 0 1 0 12 0 1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V22h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-1.06A8 8 0 0 1 4 13a1 1 0 0 1 1-1Z"/></svg></div><div><strong>Mörkare röst</strong><div>Övningarna styr mot lugn tyngd och tydligare klang.</div></div></div>
+          <div class="stat"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 1a1 1 0 0 1 1 1v9.59l3.3-3.29a1 1 0 1 1 1.4 1.41l-5 4.99a1 1 0 0 1-1.4 0l-5-4.99a1 1 0 1 1 1.4-1.41L11 11.59V2a1 1 0 0 1 1-1Zm-7 17a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg></div><div><strong>Långsammare tempo</strong><div>Korta spelrundor hjälper användaren att bromsa och hitta rytm.</div></div></div>
+          <div class="stat"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2c4.97 0 9 4.03 9 9 0 5.27-4.35 9.58-9.83 8.99A9 9 0 1 1 12 2Zm0 3a1 1 0 0 0-1 1v5c0 .27.11.52.29.71l3 3a1 1 0 1 0 1.42-1.42L13 10.59V6a1 1 0 0 0-1-1Z"/></svg></div><div><strong>Trygg progression</strong><div>Svårighetsgraden höjs gradvis utan att lämna nybörjaren bakom.</div></div></div>
+          <div class="stat"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35 10.55 20C5.4 15.24 2 12.09 2 8.5A4.5 4.5 0 0 1 6.5 4c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 12 7.33 6 6 0 0 1 13 6.09C14.09 4.81 15.76 4 17.5 4A4.5 4.5 0 0 1 22 8.5c0 3.59-3.4 6.74-8.55 11.5L12 21.35Z"/></svg></div><div><strong>Kroppslig trygghet</strong><div>Andning, bröstkorgsvibration och skön känsla i kroppen är centrala.</div></div></div>
+        </aside>
+      </section>
+
+      <section id="upplagg" aria-labelledby="upplagg-title"><div class="section-head"><h3 id="upplagg-title">Vad sidan visar</h3><p>Den här HTML-sidan presenterar custom GPT:n som en tydlig produkt- och konceptyta: vem den är till för, hur den arbetar, vad som alltid ingår i svaret och hur progressionen hålls trygg.</p></div>
+        <div class="grid-4">
+          <article class="card feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4v2h12V8H6Zm0 4v2h8v-2H6Z"/></svg></div><h4>Smart inputtolkning</h4><p>Anpassar tema, social kontext, situation och nivå utifrån användarens text, länk eller fil.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 2a2 2 0 0 0-2 2v15.5A2.5 2.5 0 0 0 7.5 22H20a1 1 0 1 0 0-2H7.5a.5.5 0 0 1-.5-.5V18h11a2 2 0 0 0 2-2V2H7Zm2 3h8v2H9V5Zm0 4h8v2H9V9Zm0 4h5v2H9v-2Z"/></svg></div><h4>Fast svarstruktur</h4><p>Ämneskort, situationskort, variationskort, bokstäver, spelvarianter, speltips och talarmode-tips ingår alltid.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 4 5v6c0 5.25 3.44 9.96 8 11 4.56-1.04 8-5.75 8-11V5l-8-3Zm0 4.18 5 1.88v2.96c0 4.02-2.42 7.76-5 8.86-2.58-1.1-5-4.84-5-8.86V8.06l5-1.88Zm-1 3.82v4l3.5 2.1 1-1.64-2.5-1.46V10h-2Z"/></svg></div><h4>Trygg progression</h4><p>Från enkel vardagssituation till grupp, argumentation och publik på ett lugnt och nybörjarvänligt sätt.</p></article>
+          <article class="card feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 3a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V9.83A4 4 0 0 0 19.83 7L17 4.17A4 4 0 0 0 14.17 3H7Zm5 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></div><h4>Klar att publicera</h4><p>En fil, responsiv layout, tema-växlare, README och publiceringshjälp via GitHub Pages-popup.</p></article>
+        </div></section>
+
+      <section aria-labelledby="detaljer-title"><div class="section-head"><h3 id="detaljer-title">Nyckelkrav från din GPT-beskrivning</h3><p>Designen nedan har översatts till tydliga innehållsblock så att sidan både förklarar GPT:n och känns lätt att använda direkt.</p></div>
+        <div class="split"><article class="card panel"><h4>Det som måste finnas med</h4><ul class="list"><li>Mycket korta muntliga uppdrag på 3–5 minuter.</li><li>Fokus på mörkare röst, långsammare tempo och lugn andning.</li><li>Trygg, varm och snygg nybörjarkänsla utan prestationspress.</li><li>Input via fil, länk eller text.</li><li>Exakt svarsordning med kort, bokstäver och tre spelvarianter.</li><li>Variation i ämne, situation, relation och talarmode-fokus.</li></ul></article>
+        <article class="card panel"><h4>Hur GPT:n upplevs bäst</h4><ul class="list"><li>Som coach, spelmakare och trygg träningsledare.</li><li>Som ett sätt att komma igång snabbt istället för att fastna i teori.</li><li>Som en rösttränare som hjälper användaren att känna sig naturligare.</li><li>Som ett verktyg för jobb, studier, familj, vänner och vardagliga sociala lägen.</li></ul></article></div></section>
+
+      <section id="preview" aria-labelledby="preview-title"><div class="section-head"><h3 id="preview-title">Exempel på hur ett spelupplägg kan se ut</h3><p>Den riktiga GPT:n renderar alltid mini-spelplanen i ett sammanhängande kodblock med stabil kortbredd. Här visas en stilren exempelpreview på sidan.</p></div>
+        <article class="card codecard"><pre aria-label="Exempel på spelplan">╔════════════════════════════════╗
+║        RÖSTFRIHET BASIC        ║
+║     ÖVAR MUNTLIG FRAMSTÄLLNING ║
+╚════════════════════════════════╝
+
+┌────────────────────────────────┐
+│ ÄMNESKORT                      │
+├────────────────────────────────┤
+│                                │
+│ - En liten vardagsidé          │
+│ - Något du gillar att göra     │
+│ - Varför det känns bra         │
+│                                │
+│ Kort, trygg start.             │
+│                                │
+└────────────────────────────────┘
+
+┌────────────────────────────────┐
+│ SITUATIONSKORT                 │
+├────────────────────────────────┤
+│                                │
+│ - Samtal med en person         │
+│ - Lugn vardagston              │
+│ - Kort tur att prata           │
+│                                │
+│ Tänk vänligt och enkelt.       │
+│                                │
+└────────────────────────────────┘
+
+┌────────────────────────────────┐
+│ VARIATIONSKORT                 │
+├────────────────────────────────┤
+│                                │
+│ - Tala lite långsammare        │
+│ - Pausa mellan meningar        │
+│ - Landa i bröstet              │
+│                                │
+│ Håll rytmen mjuk.              │
+│                                │
+└────────────────────────────────┘
+
+┌────────────────────────────────┐
+│ BOKSTÄVER                      │
+├────────────────────────────────┤
+│                                │
+│ - S                            │
+│ - A                            │
+│ - R                            │
+│                                │
+│ Låt dem stötta talet.          │
+│                                │
+└────────────────────────────────┘
+
+1. Speaking Circles
+2. Rollspel i grupp
+3. Åsiktsfokus
+
+Speltips:
+Börja lite långsammare än du tror behövs.
+
+Talarmode-tips:
+Tänk på att träna ditt talarmode under övningen med mörk röst,
+långsamt tempo, en skön bröstkorgsvibration och skön andning.</pre></article></section>
+
+      <section aria-labelledby="flow-title"><div class="section-head"><h3 id="flow-title">Så fungerar flödet</h3><p>GPT:n är tänkt att kännas snabb, intelligent och direkt användbar även när inputen är kort eller vag.</p></div>
+      <div class="steps"><div class="step"><div><strong>Ta emot input</strong><div style="color:var(--muted)">Fil, länk eller text i chatten.</div></div></div><div class="step"><div><strong>Tolka kontext</strong><div style="color:var(--muted)">Tema, social situation, relation och ungefärlig nivå identifieras.</div></div></div><div class="step"><div><strong>Bygg mini-spelet</strong><div style="color:var(--muted)">Kort, bokstäver, spelvarianter och tips genereras i fast ordning.</div></div></div><div class="step"><div><strong>Föreslå nästa runda</strong><div style="color:var(--muted)">Progressionen växlar situation, publik, form och improvisationsnivå.</div></div></div></div></section>
+
+      <section aria-labelledby="mål-title"><div class="section-head"><h3 id="mål-title">Vad användaren tränar</h3><p>Allt är utformat för att kännas tryggt, lågtröskligt och användbart i verkliga sociala sammanhang.</p></div><div class="grid-3"><article class="card feature"><h4>Tala tydligare</h4><p>Mer stabil rytm, tydligare meningar och lugnare tempo.</p></article><article class="card feature"><h4>Tala friare</h4><p>Mindre låsning, mer naturlig formulering och bättre flyt.</p></article><article class="card feature"><h4>Känna trygghet</h4><p>Mer kontakt med andning, bröstkorgsvibration och kroppskänsla.</p></article></div></section>
+
+      <section id="faq" aria-labelledby="faq-title"><div class="section-head"><h3 id="faq-title">Vanliga frågor</h3><p>Korta svar om hur sidan och GPT-konceptet är tänkta att användas.</p></div><details><summary>Är detta en fungerande HTML-sida eller bara en skiss?</summary><p>Det här är en komplett, körklar HTML5-sida i en enda fil, utan externa CSS- eller JavaScript-beroenden.</p></details><details><summary>Är sidan byggd för själva GPT:n eller för att simulera GPT:ns chattsvar?</summary><p>Sidan presenterar och förklarar GPT:n som koncept och produkt. Den innehåller också en tydlig preview av hur ett typiskt spelupplägg ser ut.</p></details><details><summary>Kan jag ändra färger eller text själv?</summary><p>Ja. All CSS och allt innehåll ligger inline i samma fil, så sidan är enkel att justera efter egen smak.</p></details><details><summary>Ingår publiceringsstöd?</summary><p>Ja. Längst ner till vänster finns en publiceringslänk som öppnar en popup med GitHub Pages-instruktioner.</p></details></section>
+
+      <section class="card readme" aria-label="README"><h3>README (snabbguide)</h3><ol><li>Spara filen som <code>index.html</code>.</li><li>Öppna den lokalt i webbläsaren för test.</li><li>Publicera via GitHub Pages eller Netlify via länken <strong>Publicera</strong>.</li><li>Justera färger i <code>:root</code> eller använd knappen <strong>Växla tema</strong>.</li></ol></section>
+    </main>
+
+    <footer class="site"><div class="footer-grid"><div class="card panel"><h3>Om denna leverans</h3><p>Sidan är byggd som en enda HTML-fil med semantisk struktur, responsiv layout, tydlig kontrast, tema-växlare, FAQ, README och publiceringshjälp.</p></div><div class="card panel"><h3>Publiceringstips</h3><p>GitHub Pages passar bra för en enkel statisk sida. Netlify fungerar också fint om du vill dra och släppa filen snabbt.</p></div></div></footer>
+  </div>
+
+  <a class="left-link" href="#publicera" aria-label="Öppna publiceringsinstruktioner">Publicera</a>
+  <section id="publicera" class="popup" role="dialog" aria-modal="true" aria-labelledby="pubTitle"><div class="pub-box"><a class="ghost close" href="#" aria-label="Stäng publiceringsfönster">Stäng</a><h3 id="pubTitle">Publicera på GitHub Pages</h3><ul><li>Skapa repo → <a class="btn" href="https://github.com/new" target="_blank" rel="noopener">Öppna GitHub</a></li><li>Ladda upp <code>index.html</code> i root på <code>main</code></li><li>Settings → Pages, välj <strong>Deploy from branch + main/(root)</strong> och klicka <strong>Save</strong></li><li>Url visas snart (<code>https://&lt;user&gt;.github.io/&lt;repo&gt;/</code>)</li><li>Actions → då ser du deploy in progress</li><li>Code → editera, comitta, deploy kör igång automatiskt</li><li>Hjälp → docs-länk</li><li>Efter det: varje commit till <code>main</code> publiceras automatiskt</li><li>När bygget är klart: en klickbar URL visas i Pages</li><li>Tips-rad: Om du inte ser URL ännu, kolla Actions eller prova direkt URL</li></ul><p><a class="ghost" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">Öppna GitHub Pages-dokumentation</a></p></div></section>
+
+  <script>
+    (function(){
+      var key='hdg-theme';
+      var saved=localStorage.getItem(key);
+      if(saved){ document.documentElement.setAttribute('data-theme', saved); }
+      window.HDG_ToggleTheme = function(){
+        var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', cur);
+        localStorage.setItem(key, cur);
+      };
+    })();
+  </script>
+</body>
+</html>
